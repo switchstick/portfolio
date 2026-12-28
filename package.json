@@ -16,7 +16,7 @@
 		"@astrojs/mdx": "4.3.13",
 		"@astrojs/rss": "4.0.14",
 		"@astrojs/sitemap": "3.6.1",
-		"astro": "5.16.9",
+		"astro": "^5.16.9",
 		"typescript": "5.9.3"
 	},
 	"devDependencies": {
@@ -35,5 +35,15 @@
 		"dev": "astro dev",
 		"preview": "astro build && wrangler dev"
 	},
-	"type": "module"
+	"type": "module",
+	"allowScripts": {
+		"esbuild@0.25.4": true,
+		"esbuild@0.25.12": true,
+		"esbuild@0.28.1": true,
+		"sharp@0.33.5": true,
+		"sharp@0.35.4": true,
+		"sharp@0.34.5": true,
+		"workerd@1.20251118.0": true,
+		"workerd@1.20260921.1": true
+	}
 }
