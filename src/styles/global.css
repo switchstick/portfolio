@@ -9,10 +9,12 @@
 	--accent-dark: #000d8a;
 	New palette: EDE6F2, E7E3B9, C879FF, 493548, 201A23
 	*/
-	--accent: #c879ffcc;
+	--accent: #b8a2d4;
+	--accent-rgb: 184, 162, 212;
 	--accent-dark: #493548;
 	--lavender: #ede6f2;
-	--tan: #c9c6a6;
+	--lavender-rgb: 237, 230, 242;
+	--tan: #d8cbb8;
 	--black: #0f1219;
 	--gray: #60739f;
 	/* --gray-light: #e4e8ef; */
