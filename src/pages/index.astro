@@ -3,6 +3,30 @@ import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+
+const projects = [
+	{
+		name: 'Ray Tracer',
+		status: 'In progress',
+		text: 'Built from the "Ray Tracing in One Weekend" series. I finished the first book and started the next. Up next: BVH, then triangle rendering.',
+	},
+	{
+		name: 'Computer Graphics Coursework',
+		status: 'CS 4600',
+		text: 'Implementing the core formulas and functions of graphics programs in JavaScript and WebGL.',
+	},
+	{
+		name: 'Numerical Methods',
+		status: 'CS 3200',
+		text: 'Interpolation and ODE solvers in MATLAB, the math behind motion and simulation.',
+	},
+];
+
+const experience = [
+	{ role: 'Teaching Assistant', place: 'Kahlert School of Computing', when: 'Current' },
+	{ role: 'Student Researcher', place: 'The University of Utah', when: 'Summer 2026' },
+	{ role: 'Development Intern', place: 'Aristotle', when: 'Summer 2026' },
+];
 ---
 
 <!doctype html>
@@ -13,38 +37,126 @@ import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 	<body>
 		<Header />
 		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This
-				template serves as a lightweight, minimally-styled starting point for anyone looking to build
-				a personal website, blog, or portfolio with Astro.
-			</p>
-			<p>
-				This template comes with a few integrations already configured in your
-				<code>astro.config.mjs</code> file. You can customize your setup with
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like Tailwind,
-				React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>Edit this page in <code>src/pages/index.astro</code></li>
-				<li>Edit the site header items in <code>src/components/Header.astro</code></li>
-				<li>Add your name to the footer in <code>src/components/Footer.astro</code></li>
-				<li>Check out the included blog posts in <code>src/content/blog/</code></li>
-				<li>Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code></li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to <a href="https://docs.astro.build/"
-					>read the docs
-				</a> or <a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out <a
-					href="https://github.com/Charca/astro-blog-template"
-					>astro-blog-template
-				</a> by <a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
+			<section class="hero">
+				<p class="eyebrow">CS · Games · Graphics</p>
+				<h1>Nathan Montoya</h1>
+				<p class="lead">
+					I'm a computer science student with an emphasis in games at the University of Utah, admitted to the BS/MS
+					program in Graphics and Visualization. I like making things that move: visual
+					effects and particle simulations.
+				</p>
+				<p class="links">
+					<a class="button" href="#projects">See my work</a>
+					<a href="https://www.linkedin.com/in/nathan-montoya/">LinkedIn</a>
+				</p>
+			</section>
+
+			<section>
+				<h2>About</h2>
+				<p>
+					But Acerola,
+				</p>
+				<p>
+					My goal is to work as a graphics engineer in entertainment or simulation.
+				</p>
+			</section>
+
+			<section id="projects">
+				<h2>Projects &amp; Coursework</h2>
+				<div class="grid">
+					{projects.map((project) => (
+						<article>
+							<span class="tag">{project.status}</span>
+							<h3>{project.name}</h3>
+							<p>{project.text}</p>
+						</article>
+					))}
+				</div>
+			</section>
+
+			<section>
+				<h2>Experience</h2>
+				<ul class="timeline">
+					{experience.map((job) => (
+						<li>
+							<strong>{job.role}</strong>, {job.place}
+							<span>{job.when}</span>
+						</li>
+					))}
+				</ul>
+			</section>
 		</main>
 		<Footer />
 	</body>
 </html>
+
+<style>
+	section {
+		margin-bottom: 3.5rem;
+	}
+	.eyebrow {
+		margin: 0;
+		color: var(--accent);
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		font-size: 0.8rem;
+	}
+	h1 {
+		margin: 0.25rem 0 1rem;
+	}
+	.lead {
+		font-size: 1.2rem;
+	}
+	.links {
+		display: flex;
+		align-items: center;
+		gap: 1.25rem;
+	}
+	.button {
+		background: var(--accent);
+		color: white;
+		padding: 0.5rem 1.1rem;
+		border-radius: 8px;
+		text-decoration: none;
+	}
+	.grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+		gap: 1rem;
+	}
+	article {
+		border: 1px solid rgb(var(--gray-light));
+		border-radius: 12px;
+		padding: 1.25rem;
+	}
+	article h3 {
+		margin: 0.5rem 0;
+		font-size: 1.15rem;
+	}
+	article p {
+		margin: 0;
+		font-size: 0.95rem;
+	}
+	.tag {
+		color: var(--accent);
+		font-size: 0.75rem;
+		font-weight: 700;
+		text-transform: uppercase;
+	}
+	.timeline {
+		list-style: none;
+		padding: 0;
+	}
+	.timeline li {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0;
+		padding: 0.75rem 0;
+		border-bottom: 1px solid rgb(var(--gray-light));
+	}
+	.timeline span {
+		margin-left: auto;
+		color: rgb(var(--gray));
+	}
+</style>
