@@ -83,7 +83,7 @@ import * as THREE from 'three';
                 y: (Math.random() - .8) * BOUNDS.y * 2,
                 z: ((Math.random()) * BOUNDS.z) - CAM_NEAR * 1.4,
                 scale: .35 + Math.random() * .1,
-                speed: .02 + Math.random() * .015,
+                speed: (.02 + Math.random() * .015) * .025,
             };
         });
 
@@ -101,8 +101,9 @@ import * as THREE from 'three';
             const delta = Math.min(clock.getDelta(), .1);
             for  (let i = 0; i < ORB_COUNT; i++) {
                 const orb = orbs[i];
-                orb.x += (Math.sign(orb.x) * BOUNDS.x * .4 - orb.x) * .005;
-                orb.y += (orb.speed * .025);
+                const x_change = (Math.sign(orb.x) * BOUNDS.x * .4 - orb.x) * .005;
+                orb.x += x_change;
+                orb.y += (orb.speed) + x_change;
                 if (orb.y > BOUNDS.y*.7) {
                     orb.y = -BOUNDS.y * 2;
                     orb.x = Math.cos(Math.PI * Math.random()) * BOUNDS.x;
