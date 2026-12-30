@@ -8,6 +8,7 @@
 	/*--accent: #2337ff;
 	--accent-dark: #000d8a;
 	New palette: EDE6F2, E7E3B9, C879FF, 493548, 201A23
+	#120e16 0%, #291528 80%, #3b154e 100%
 	*/
 	--accent: #b8a2d4;
 	--accent-rgb: 184, 162, 212;
@@ -17,6 +18,9 @@
 	--tan: #d8cbb8;
 	--black: #0f1219;
 	--gray: #60739f;
+	--bg-dark: #120e16;
+	--bg-med: #291528;
+	--bg-light: #3b154e;
 	/* --gray-light: #e4e8ef; */
 	/* --gray-dark: #222949; */
 	/* --lavender: 237, 230, 242; */
