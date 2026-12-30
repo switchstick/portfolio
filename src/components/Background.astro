@@ -53,8 +53,10 @@ import { cameraFar, pow2 } from 'three/tsl';
             metalness: .1, 
             clearcoat: 1, 
             clearcoatRoughness: .12, 
-            iridescence: .85, 
-            iridescenceIOR: 1.35
+            iridescence: 1, 
+            iridescenceIOR: 1.35, 
+            transparent: true,
+            opacity: .5,
         });
         
         const instances = new THREE.InstancedMesh(geometry, mat, ORB_COUNT);

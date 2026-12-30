@@ -19,8 +19,11 @@
 	--black: #0f1219;
 	--gray: #60739f;
 	--bg-dark: #120e16;
+	--bg-dark-rgb: 18, 14, 22;
 	--bg-med: #291528;
+	--bg-med-rgb: 41, 21, 40;
 	--bg-light: #3b154e;
+	--bg-light: 59, 21, 78;
 	/* --gray-light: #e4e8ef; */
 	/* --gray-dark: #222949; */
 	/* --lavender: 237, 230, 242; */
