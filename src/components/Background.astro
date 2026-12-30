@@ -39,23 +39,32 @@ import * as THREE from 'three';
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
         renderer.toneMappingExposure = 1.2;
 
-        const amb = new THREE.HemisphereLight(0x8b5cf6, 0x120524, .9);
-        scene.add(amb);
+        const hemi = new THREE.HemisphereLight(0x8b5cf6, 0x120524, .9);
+        scene.add(hemi);
 
         const scroll = new THREE.PointLight(0x6366f1, 25, 35, 1.5);
         scroll.position.set(6, -8, 2);
         scene.add(scroll);
 
-        const ORB_COUNT = 60;
+        const highlight = new THREE.SpotLight(0xede6f2, screenWidth, screenWidth * 1.5, Math.PI * .33, .5, 1.1);
+        highlight.position.set(screenWidth * .5, 0, 5);
+        highlight.target.position.set(-screenWidth * .1, -100, -50)
+        scene.add(highlight);
+        scene.add(highlight.target);
+
+        const amb = new THREE.AmbientLight(0xb8a2d4, 4);
+        scene.add(amb);
+
+        const ORB_COUNT = 150;
         const BOUNDS = { x: screenWidth * 1.1, y: screenHeight * 1.4, z: 30 };
         const geometry = new THREE.SphereGeometry(1, 32, 32);
         const mat = new THREE.MeshPhysicalMaterial({
             color: 0x3b1d6e,
             roughness: .22, 
             metalness: .1, 
-            clearcoat: 1, 
+            clearcoat: .4, 
             clearcoatRoughness: .12, 
-            iridescence: 1, 
+            iridescence: .2, 
             iridescenceIOR: 1.35, 
             transparent: true,
             opacity: .5,
@@ -65,13 +74,13 @@ import * as THREE from 'three';
         scene.add(instances);
         const dummy = new THREE.Object3D();
         const color = new THREE.Color();
-        const palette = [0x4c1d95, 0x6d28d9, 0x312e81, 0x701a75, 0x1e1b4b, 0xffffff];
+        const palette = [0x4c1d95, 0x6d28d9, 0x312e81, 0x701a75, 0x1e1b4b];
         const orbs = Array.from({ length: ORB_COUNT }, (_, i) => {
             color.setHex(palette[i % palette.length]);
             instances.setColorAt(i, color);
             return {
-                x: Math.cos(Math.PI * Math.random()) * BOUNDS.x,
-                y: (Math.random() - .5) * BOUNDS.y,
+                x: Math.cos(Math.PI * Math.random()) * BOUNDS.x * .67,
+                y: (Math.random() - .8) * BOUNDS.y * 2,
                 z: ((Math.random()) * BOUNDS.z) - CAM_NEAR * 1.4,
                 scale: .35 + Math.random() * .1,
                 speed: .02 + Math.random() * .015,
@@ -92,11 +101,12 @@ import * as THREE from 'three';
             const delta = Math.min(clock.getDelta(), .1);
             for  (let i = 0; i < ORB_COUNT; i++) {
                 const orb = orbs[i];
+                orb.x += (Math.sign(orb.x) * BOUNDS.x * .4 - orb.x) * .005;
                 orb.y += (orb.speed * .025);
-                if (orb.y > BOUNDS.y*.8) {
-                    orb.y = -BOUNDS.y/2;
+                if (orb.y > BOUNDS.y*.7) {
+                    orb.y = -BOUNDS.y * 2;
                     orb.x = Math.cos(Math.PI * Math.random()) * BOUNDS.x;
-                    orb.z = ((Math.random()) * BOUNDS.z) - CAM_NEAR * 2;
+                    orb.z = (Math.random() * BOUNDS.z) - CAM_NEAR * 2;
                 }
 
                 dummy.position.set(orb.x, orb.y, orb.z);
