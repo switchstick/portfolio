@@ -11,15 +11,17 @@
     }
 </style>
 <script>
-    import * as THREE from 'three';
-import { cameraFar, pow2 } from 'three/tsl';
+    import { BRAND } from 'astro:schema';
+import * as THREE from 'three';
+    import { cameraFar, pow2, sin } from 'three/tsl';
+    const CAM_NEAR = 10;
     const canvas = document.getElementById('bg-canvas');
     const scene = new THREE.Scene();
     scene.fog = new THREE.FogExp2(0x0b041a, .045);
     const cam = new THREE.PerspectiveCamera(
         30,
         window.innerWidth / window.innerHeight,
-        10, 
+        CAM_NEAR, 
         100
     );
     cam.position.z = 16;
@@ -45,7 +47,7 @@ import { cameraFar, pow2 } from 'three/tsl';
         scene.add(scroll);
 
         const ORB_COUNT = 60;
-        const BOUNDS = { x: screenWidth * 1.4, y: screenHeight * 1.4, z: 40 };
+        const BOUNDS = { x: screenWidth * 1.1, y: screenHeight * 1.4, z: 30 };
         const geometry = new THREE.SphereGeometry(1, 32, 32);
         const mat = new THREE.MeshPhysicalMaterial({
             color: 0x3b1d6e,
@@ -68,10 +70,10 @@ import { cameraFar, pow2 } from 'three/tsl';
             color.setHex(palette[i % palette.length]);
             instances.setColorAt(i, color);
             return {
-                x: (Math.random() - .5) * BOUNDS.x,
+                x: Math.cos(Math.PI * Math.random()) * BOUNDS.x,
                 y: (Math.random() - .5) * BOUNDS.y,
-                z: (Math.random() - .5) * BOUNDS.z,
-                scale: .25 + Math.random() * .1,
+                z: ((Math.random()) * BOUNDS.z) - CAM_NEAR * 1.4,
+                scale: .35 + Math.random() * .1,
                 speed: .02 + Math.random() * .015,
             };
         });
@@ -93,7 +95,8 @@ import { cameraFar, pow2 } from 'three/tsl';
                 orb.y += (orb.speed * .025);
                 if (orb.y > BOUNDS.y*.8) {
                     orb.y = -BOUNDS.y/2;
-                    orb.x = (Math.random() - .5) * BOUNDS.x;
+                    orb.x = Math.cos(Math.PI * Math.random()) * BOUNDS.x;
+                    orb.z = ((Math.random()) * BOUNDS.z) - CAM_NEAR * 2;
                 }
 
                 dummy.position.set(orb.x, orb.y, orb.z);
