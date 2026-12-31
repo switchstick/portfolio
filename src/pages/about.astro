@@ -1,7 +1,8 @@
 ---
+import Background from '../components/Background.astro';
 import Layout from '../layouts/BlogPost.astro';
 ---
-
+<Background />
 <Layout
 	title="About Me"
 	description="About Me: Nathan Montoya"
@@ -26,3 +27,12 @@ import Layout from '../layouts/BlogPost.astro';
 		mentors, and contribute careful work to a team.
 	</p>
 </Layout>
+<style>
+	p {
+		color: rgba(var(--tan-rgb), .85);
+		background-color: rgba(var(--bg-dark-rgb), .5);
+		box-shadow: -.3em .3em .3em .6em rgba(var(--bg-dark-rgb), .6);
+		border-radius: 2%;
+	
+	}
+</style>

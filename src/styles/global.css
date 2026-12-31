@@ -16,6 +16,7 @@
 	--lavender: #ede6f2;
 	--lavender-rgb: 237, 230, 242;
 	--tan: #d8cbb8;
+	--tan-rgb: 216, 203, 184;
 	--black: #0f1219;
 	--gray: #60739f;
 	--bg-dark: #120e16;
@@ -24,12 +25,6 @@
 	--bg-med-rgb: 41, 21, 40;
 	--bg-light: #3b154e;
 	--bg-light: 59, 21, 78;
-	/* --gray-light: #e4e8ef; */
-	/* --gray-dark: #222949; */
-	/* --lavender: 237, 230, 242; */
-	/* --tan: 240, 242, 166; */
-	/* --black: 15, 18, 25; */
-	/* --gray: 96, 115, 159; */
 	--gray-light: 229, 233, 240;
 	--gray-dark: 34, 41, 57;
 	
@@ -149,6 +144,11 @@ hr {
 	border: none;
 	border-top: 1px solid rgb(var(--gray-light));
 }
+.item {
+		background-color: rgba(var(--bg-dark-rgb), .5);
+		box-shadow: -.3em .3em .3em .6em rgba(var(--bg-dark-rgb), .6);
+		border-radius: 2%;
+	}
 @media (max-width: 720px) {
 	body {
 		font-size: 18px;

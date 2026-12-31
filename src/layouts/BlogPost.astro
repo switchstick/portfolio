@@ -18,6 +18,10 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 				width: calc(100% - 2em);
 				max-width: 100%;
 				margin: 0;
+				position: relative;
+				z-index: -1;
+				background: radial-gradient(ellipse 55% 300% at center, #120e16 0%, #291528 80%, #3b154e 100%);
+				pointer-events: none;
 			}
 			.hero-image {
 				width: 100%;
@@ -43,6 +47,7 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 			}
 			.title h1 {
 				margin: 0 0 0.5em 0;
+				color: rgba(var(--lavender-rgb), .7);
 			}
 			.date {
 				margin-bottom: 0.5em;
