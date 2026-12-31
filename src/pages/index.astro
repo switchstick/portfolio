@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 import Background from '../components/Background.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
 
 const projects = [
 	{
@@ -30,14 +31,8 @@ const experience = [
 ];
 ---
 
-<!doctype html>
-<html lang="en" transition:animate="none">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
-	<body id="head" transition:animate="fade">
-		<Header />
-		
+<BaseLayout>
+	<body id="top" transition:animate="fade">		
 		<main>
 			<section class="hero item">
 				<p class="eyebrow">CS · Games · Graphics</p>
@@ -55,6 +50,8 @@ const experience = [
 					But Acerola,
 					<br>
 					My goal is to work as a graphics engineer in entertainment or simulation.
+					<br>
+					<a href="/about">See more</a>
 				</p>
 			</section>
 
@@ -84,20 +81,20 @@ const experience = [
 			</section>
 
 			<p class="links">
-				<a class="button" href="#head">Back to Top</a>
+				<a class="button" href="#top">Back to Top</a>
 			</p>
 		</main>
-		<div id="bg-wrapper" transition:persist="bg" >
-			<Background />
-		</div>
-		<Footer />
 	</body>
-</html>
+</BaseLayout>
 
 <style>
 	html {
 		scroll-behavior: smooth;
 		background-color: var(--bg-med);
+	}
+	main {
+		padding: 2em 0;
+		margin: 0;
 	}
 	section {
 		margin-bottom: 3.5rem;

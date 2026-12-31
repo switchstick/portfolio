@@ -43,7 +43,7 @@
         document.addEventListener('astro:after-swap', () => {
             renderer.render(scene, cam);
         });
-        
+
         renderer.setSize(window.innerWidth, window.innerHeight);
         renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
         renderer.toneMapping = THREE.ACESFilmicToneMapping;

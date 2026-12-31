@@ -1,13 +1,8 @@
 ---
 import HeaderLink from './HeaderLink.astro';
-import { SITE_TITLE } from '../consts';
-import { ClientRouter } from 'astro:transitions';
 ---
 
 <header transition:animate="none">
-	<head>
-		<ClientRouter />
-	</head>
 	<nav>
 		<div style="display: flex;">
 		<a id="logo" href="/">

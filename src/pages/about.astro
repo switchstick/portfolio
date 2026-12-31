@@ -1,16 +1,11 @@
 ---
-import { fade } from 'astro:transitions';
-import Background from '../components/Background.astro';
 import Layout from '../layouts/BlogPost.astro';
 ---
-<div id="bg-wrapper" transition:persist="bg">
-	<Background />
-</div>
 <Layout
 	title="About Me"
 	description="About Me: Nathan Montoya"
 >
-	<p>
+	<p class="first">
 		I am a computer science student at the University of Utah with a focus on real-time graphics and physics simulation. I have been admitted 
 		to the BS/MS program in Graphics and Visualization, and my goal is to become a graphics engineer working in entertainment or simulation.
 	</p>
@@ -31,14 +26,13 @@ import Layout from '../layouts/BlogPost.astro';
 	</p>
 </Layout>
 <style>
-	html {
-		background-color: var(--bg-med);
-	}
 	p {
 		color: rgba(var(--tan-rgb), .85);
 		background-color: rgba(var(--bg-dark-rgb), .5);
 		box-shadow: -.3em .3em .3em .6em rgba(var(--bg-dark-rgb), .6);
 		border-radius: 2%;
-	
+	}
+	.title {
+		padding-top: 3em;
 	}
 </style>
