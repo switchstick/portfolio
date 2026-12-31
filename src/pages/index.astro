@@ -31,11 +31,11 @@ const experience = [
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" transition:animate="none">
 	<head>
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
 	</head>
-	<body>
+	<body id="head" transition:animate="fade">
 		<Header />
 		
 		<main>
@@ -46,9 +46,6 @@ const experience = [
 					I'm a computer science student with an emphasis in games at the University of Utah, admitted to the BS/MS
 					program in Graphics and Visualization. I like making things that move: visual
 					effects and particle simulations.
-				</p>
-				<p class="links">
-					<a class="button" href="#projects">See my work</a>
 				</p>
 			</section>
 
@@ -85,13 +82,23 @@ const experience = [
 					))}
 				</ul>
 			</section>
+
+			<p class="links">
+				<a class="button" href="#head">Back to Top</a>
+			</p>
 		</main>
-		<Background />
+		<div id="bg-wrapper" transition:persist="bg" >
+			<Background />
+		</div>
 		<Footer />
 	</body>
 </html>
 
 <style>
+	html {
+		scroll-behavior: smooth;
+		background-color: var(--bg-med);
+	}
 	section {
 		margin-bottom: 3.5rem;
 	}
@@ -105,7 +112,7 @@ const experience = [
 	}
 	h1 {
 		margin: 0.25rem 0 1rem;
-		color: var(--lavender);
+		color: rgba(var(--lavender-rgb), 1);
 		text-decoration: underline;
 		text-decoration-color: var(--tan);
 		text-decoration-thickness: 3px;
@@ -113,7 +120,7 @@ const experience = [
 		text-underline-offset: .1em;
 	}
 	h2 {
-		color: var(--lavender);
+		color: rgba(var(--lavender-rgb), .9);
 		text-decoration: underline;
 		text-decoration-color: var(--tan);
 		text-decoration-thickness: 3px;
@@ -172,6 +179,6 @@ const experience = [
 	}
 	.timeline span {
 		margin-left: auto;
-		color: rgb(var(--gray));
+		color: rgba(var(--lavender-rgb), .9);
 	}
 </style>

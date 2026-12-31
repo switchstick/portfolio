@@ -5,11 +5,6 @@
  */
 
 :root {
-	/*--accent: #2337ff;
-	--accent-dark: #000d8a;
-	New palette: EDE6F2, E7E3B9, C879FF, 493548, 201A23
-	#120e16 0%, #291528 80%, #3b154e 100%
-	*/
 	--accent: #b8a2d4;
 	--accent-rgb: 184, 162, 212;
 	--accent-dark: #493548;
@@ -73,7 +68,7 @@ h4,
 h5,
 h6 {
 	margin: 0 0 0.5rem 0;
-	color: rgb(var(--lavender));
+	color: rgba(var(--lavender-rgb), .9);
 	line-height: 1.2;
 }
 h1 {

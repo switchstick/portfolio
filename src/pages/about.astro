@@ -1,8 +1,11 @@
 ---
+import { fade } from 'astro:transitions';
 import Background from '../components/Background.astro';
 import Layout from '../layouts/BlogPost.astro';
 ---
-<Background />
+<div id="bg-wrapper" transition:persist="bg">
+	<Background />
+</div>
 <Layout
 	title="About Me"
 	description="About Me: Nathan Montoya"
@@ -28,6 +31,9 @@ import Layout from '../layouts/BlogPost.astro';
 	</p>
 </Layout>
 <style>
+	html {
+		background-color: var(--bg-med);
+	}
 	p {
 		color: rgba(var(--tan-rgb), .85);
 		background-color: rgba(var(--bg-dark-rgb), .5);

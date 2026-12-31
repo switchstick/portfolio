@@ -8,12 +8,16 @@
         z-index: -1;
         background: radial-gradient(ellipse 55% 300% at center, #120e16 0%, #291528 80%, #3b154e 100%);
         pointer-events: none;
+        view-transition-name: bg-canvas;
+    }
+
+    ::view-transition-old(bg-canvas), ::view-transition-new(bg-canvas) {
+        animation: none;
+        mix-blend-mode: normal;
     }
 </style>
 <script>
-    import { BRAND } from 'astro:schema';
-import * as THREE from 'three';
-    import { cameraFar, pow2, sin } from 'three/tsl';
+    import * as THREE from 'three';
     const CAM_NEAR = 10;
     const canvas = document.getElementById('bg-canvas');
     const scene = new THREE.Scene();
@@ -32,8 +36,14 @@ import * as THREE from 'three';
         const renderer = new THREE.WebGLRenderer({
             canvas, 
             antialias: true,
-            alpha: true
+            alpha: true, 
+            preserveDrawingBuffer: true
         });
+
+        document.addEventListener('astro:after-swap', () => {
+            renderer.render(scene, cam);
+        });
+        
         renderer.setSize(window.innerWidth, window.innerHeight);
         renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
