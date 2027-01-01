@@ -25,8 +25,7 @@
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^2.0.0",
-    "cf": "^1.4.0",
-    "wrangler": "^4.177.0"
+    "cf": "^1.4.0"
   },
   "engines": {
     "node": ">=22"
@@ -35,9 +34,9 @@
   "scripts": {
     "astro": "astro",
     "build": "astro build",
-    "cf-typegen": "wrangler types",
-    "check": "astro build && tsc && wrangler deploy --dry-run",
-    "deploy": "wrangler deploy",
+    "cf-typegen": "cf types",
+    "check": "astro build && tsc && cf deploy --dry-run",
+    "deploy": "cf deploy",
     "dev": "astro dev",
     "preview": "astro preview",
     "generate-types": "cf workers types"
