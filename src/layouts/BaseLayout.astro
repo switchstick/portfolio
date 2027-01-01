@@ -6,25 +6,65 @@ import Background from "../components/Background.astro";
 import { ClientRouter } from "astro:transitions";
 import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
 ---
-<html lang="en" transition:animate="fade">
+<html lang="en">
     <head>
         <ClientRouter />
-        <BaseHead title={SITE_TITLE}, description={SITE_DESCRIPTION} />
+        <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
     </head>
-    <Header />
     <body>
-        <div id="bg-wrapper" transition:persist="bg">
+        <Header transition:persist="header"/>
+        <div id="bg-wrapper" transition:persist="bg-canvas">
             <Background />
         </div>
         <main transition:animate="fade">
             <slot />
         </main>
+        <Footer transition:persist="footer"/>
     </body>
-    <Footer />
 </html>
 
 <style>
     main {
         padding:0;
     }
+
+    @keyframes pageFadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(6px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        }
+
+        main.animate-in {
+        animation: pageFadeIn 0.25s ease-out forwards;
+    }
 </style>
+
+<script>
+    document.addEventListener('astro:before-preparation', (e) => {
+    if (e.from.href === e.to.href) {
+      e.loader = async () => {};
+    }
+  });
+
+  document.addEventListener('astro:before-swap', (e) => {
+    if (e.from.href === e.to.href) {
+      e.swap = () => {};
+    }
+
+    e.viewTransition?.ready?.catch(() => {});
+    e.viewTransition?.skipTransition();
+  });
+
+  document.addEventListener('astro:after-swap', () => {
+    const main = document.querySelector('main');
+    if (!main) return;
+    main.classList.remove('animate-in');
+    void main.offsetWidth;
+    main.classList.add('animate-in');
+  });
+</script>

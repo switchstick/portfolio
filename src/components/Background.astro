@@ -37,17 +37,20 @@
             canvas, 
             antialias: true,
             alpha: true, 
-            preserveDrawingBuffer: true
-        });
-
-        document.addEventListener('astro:after-swap', () => {
-            renderer.render(scene, cam);
         });
 
         renderer.setSize(window.innerWidth, window.innerHeight);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1));
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
         renderer.toneMappingExposure = 1.2;
+
+        window.addEventListener('resize', () => {
+                cam.aspect = window.innerWidth / window.innerHeight;
+                cam.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            }, 
+            { passive: true }
+        );
 
         const hemi = new THREE.HemisphereLight(0x8b5cf6, 0x120524, .9);
         scene.add(hemi);

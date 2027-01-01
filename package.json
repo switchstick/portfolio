@@ -1,51 +1,53 @@
 {
-	"name": "portfolio",
-	"description": "Build a personal website, blog, or portfolio with Astro.",
-	"cloudflare": {
-		"label": "Astro Framework Starter",
-		"products": [
-			"Workers"
-		],
-		"categories": [],
-		"preview_icon_url": "https://imagedelivery.net/wSMYJvS3Xw-n339CbDyDIA/394ca3c9-d351-4036-035a-9f6dfa26dd00/public",
-		"preview_image_url": "https://imagedelivery.net/wSMYJvS3Xw-n339CbDyDIA/f40a6577-eed5-4f3e-cef4-b5ef0a1be100/preview",
-		"publish": true
-	},
-	"dependencies": {
-		"@astrojs/cloudflare": "12.6.12",
-		"@astrojs/mdx": "4.3.13",
-		"@astrojs/rss": "4.0.14",
-		"@astrojs/sitemap": "3.6.1",
-		"@types/three": "^0.188.0",
-		"astro": "^5.16.9",
-		"three": "^0.188.0",
-		"typescript": "5.9.3"
-	},
-	"devDependencies": {
-		"wrangler": "4.136.1"
-	},
-	"engines": {
-		"node": ">=22"
-	},
-	"private": true,
-	"scripts": {
-		"astro": "astro",
-		"build": "astro build",
-		"cf-typegen": "wrangler types",
-		"check": "astro build && tsc && wrangler deploy --dry-run",
-		"deploy": "wrangler deploy",
-		"dev": "astro dev",
-		"preview": "astro build && wrangler dev"
-	},
-	"type": "module",
-	"allowScripts": {
-		"esbuild@0.25.4": true,
-		"esbuild@0.25.12": true,
-		"esbuild@0.28.1": true,
-		"sharp@0.33.5": true,
-		"sharp@0.35.4": true,
-		"sharp@0.34.5": true,
-		"workerd@1.20251118.0": true,
-		"workerd@1.20260921.1": true
-	}
+  "name": "portfolio",
+  "description": "Build a personal website, blog, or portfolio with Astro.",
+  "cloudflare": {
+    "label": "Astro Framework Starter",
+    "products": [
+      "Workers"
+    ],
+    "categories": [],
+    "preview_icon_url": "https://imagedelivery.net/wSMYJvS3Xw-n339CbDyDIA/394ca3c9-d351-4036-035a-9f6dfa26dd00/public",
+    "preview_image_url": "https://imagedelivery.net/wSMYJvS3Xw-n339CbDyDIA/f40a6577-eed5-4f3e-cef4-b5ef0a1be100/preview",
+    "publish": true
+  },
+  "dependencies": {
+    "7": "^0.0.1",
+    "@astrojs/cloudflare": "^15.0.1",
+    "@astrojs/mdx": "^8.2.1",
+    "@astrojs/rss": "4.0.20",
+    "@astrojs/sitemap": "3.7.8",
+    "@types/three": "^0.188.0",
+    "astro": "^7.5.8",
+    "three": "^0.188.0",
+    "typescript": "5.9.3",
+    "upgrade": "^1.1.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.0",
+    "cf": "^1.4.0",
+    "wrangler": "^4.177.0"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "private": true,
+  "scripts": {
+    "astro": "astro",
+    "build": "astro build",
+    "cf-typegen": "wrangler types",
+    "check": "astro build && tsc && wrangler deploy --dry-run",
+    "deploy": "wrangler deploy",
+    "dev": "astro dev",
+    "preview": "astro preview",
+    "generate-types": "cf workers types"
+  },
+  "type": "module",
+  "allowScripts": {
+    "sharp@0.33.5": true,
+    "sharp@0.35.4": true,
+    "sharp@0.34.5": true,
+    "workerd@1.20261217.1": true,
+    "esbuild@0.28.2": true
+  }
 }
